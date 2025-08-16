@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>यात्रा x समाज | Travel x Socio-Politics</title>
+<meta name="description" content="A creative intersection of travel stories and socio-political ideas." />
+<style>
+  /* ===== CSS RESET (modern, minimal) ===== */
+  *,*::before,*::after{box-sizing:border-box}
+  :where(html){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body,h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
+  ul[role="list"],ol[role="list"]{list-style:none;padding:0;margin:0}
+  html,body{height:100%}
+
+  /* ===== THEME ===== */
+  :root{
+    --bg: #0e1013;
+    --surface: rgba(255,255,255,0.06);
+    --card: rgba(255,255,255,0.08);
+    --text: #e8eaf0;
+    --muted: #aab3c5;
+    --brand: #7cf3c0;
+    --brand-2:#9ab8ff;
+    --accent:#ffd36e;
+    --danger:#ff6b6b;
+    --ok:#4ad395;
+    --shadow: 0 8px 30px rgba(0,0,0,.35);
+    --radius: 18px;
+    --blur: saturate(140%) blur(6px);
+    --font: ui-sans-serif, -apple-system, Segoe UI, Roboto, "Noto Sans", "Hind", system-ui, Arial, sans-serif;
+  }
+  .light{
+    --bg:#f6f8fb;
+    --surface: rgba(0,0,0,0.04);
+    --card: rgba(255,255,255,0.8);
+    --text:#101318;
+    --muted:#4a5568;
+    --brand:#087f8c;
+    --brand-2:#5b6cff;
+    --accent:#e4572e;
+    --shadow: 0 8px 24px rgba(0,0,0,.12);
+    --blur: saturate(115%) blur(3px);
+  }
+
+  body{
+    background:
+      radial-gradient(1200px 800px at 10% -10%, rgba(124,243,192,.15), transparent 60%),
+      radial-gradient(1200px 800px at 110% 10%, rgba(154,184,255,.18), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family: var(--font);
+    line-height:1.5;
+  }
+
+  /* ===== LAYOUT ===== */
+  .container{max-width:1080px;margin:auto;padding:24px}
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter: var(--blur);
+    background: linear-gradient(180deg, rgba(0,0,0,.35), transparent);
+  }
+  .nav{
+    display:flex;gap:12px;align-items:center;justify-content:space-between;
+    padding:12px 20px;border-radius:20px;
+  }
+  .nav-l,.nav-r{display:flex;gap:10px;align-items:center}
+  .brand{
+    display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.3px
+  }
+  .chip{padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid rgba(255,255,255,.08)}
+  .btn{border:1px solid rgba(255,255,255,.12);background:var(--surface);padding:10px 14px;border-radius:12px;cursor:pointer}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .grid{display:grid;gap:18px}
+  @media(min-width:900px){.grid-2{grid-template-columns:1.2fr .8fr}}
+  @media(min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+  /* ===== HERO ===== */
+  .hero{
+    margin-top:14px;border-radius:24px;overflow:hidden;position:relative;isolation:isolate;
+    background: linear-gradient(135deg, rgba(124,243,192,.16), rgba(154,184,255,.16));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow: var(--shadow);
+  }
+  .hero-inner{display:grid;gap:10px;padding:24px}
+  @media(min-width:900px){.hero-inner{grid-template-columns:1.1fr .9fr}}
+  .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:.2px}
+  .kicker{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hero-art{
+    position:relative;min-height:260px;border-left:1px dashed rgba(255,255,255,.16);
+    background:
+     radial-gradient(600px 240px at 50% 0%, rgba(255,211,110,.20), transparent 60%),
+     radial-gradient(600px 260px at 80% 100%, rgba(124,243,192,.18), transparent 60%);
+  }
+
+  /* ===== CARDS ===== */
+  .card{
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: var(--radius);
+    padding:16px;position:relative;overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .card h3{font-size:1.1rem;margin-bottom:8px}
+  .muted{color:var(--muted);font-size:.94rem}
+
+  /* ===== SPECIAL: TIMELINE PATH ===== */
+  .pathbox{position:relative;aspect-ratio: 16/9;border-radius:16px;overflow:hidden}
+  .pathbox svg{position:absolute;inset:0}
+  .node{position:absolute;transform:translate(-50%,-50%);padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid rgba(255,255,255,.18);backdrop-filter:var(--blur)}
+  .node b{display:block}
+  .node small{color:var(--muted)}
+
+  /* ===== FLIP CARD ===== */
+  .flip{
+    perspective:1200px;cursor:pointer;min-height:180px
+  }
+  .flip-inner{
+    position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.6,.2,1)
+  }
+  .flip:hover .flip-inner,.flip:focus-within .flip-inner{transform:rotateY(180deg)}
+  .flip-side{
+    position:absolute;inset:0;padding:16px;border-radius:16px;backface-visibility:hidden
+  }
+  .flip-back{transform:rotateY(180deg);background:linear-gradient(135deg, rgba(124,243,192,.18), rgba(154,184,255,.18))}
+  .tag{font-size:.75rem;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18);display:inline-block}
+
+  /* ===== SIMULATOR ===== */
+  .sim{display:grid;gap:12px}
+  .range{width:100%}
+  .pill{padding:8px 12px;border-radius:999px;background:var(--surface);display:inline-flex;gap:8px;align-items:center}
+  .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat .box{padding:12px;border-radius:12px;background:var(--surface);border:1px dashed rgba(255,255,255,.16)}
+  .delta-up{color:var(--ok)}
+  .delta-down{color:var(--danger)}
+
+  /* ===== DEBATE DUELS ===== */
+  .duel{display:grid;gap:12px}
+  @media(min-width:900px){.duel{grid-template-columns:1fr 1fr}}
+  .duel .side{padding:12px;border-radius:14px;background:var(--surface);border:1px solid rgba(255,255,255,.12)}
+  .vs{justify-self:center;align-self:center;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid rgba(255,255,255,.16)}
+
+  /* ===== FOOTER ===== */
+  footer{opacity:.8;margin:30px 0 60px}
+  .tiny{font-size:.82rem;color:var(--muted)}
+
+  /* ===== ACCESSIBILITY & MOTION ===== */
+  :focus-visible{outline:2px solid var(--brand-2);outline-offset:2px;border-radius:8px}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="chip" href="#content" style="position:absolute;left:-999px;top:auto">Skip to content</a>
+
+<header>
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-l">
+        <a class="brand" href="#" aria-label="Home">
+          <!-- Inline logo (policy-friendly custom shape) -->
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#7cf3c0"/><stop offset="1" stop-color="#9ab8ff"/></linearGradient></defs><path d="M16 3c6 0 11 5 11 11s-5 11-11 11S5 20 5 14C5 8 10 3 16 3Z" fill="url(#g)"/><path d="M10 17c3-5 9-5 12 0" fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="2" /></svg>
+          <span>यात्रा × समाज</span>
+        </a>
+        <span class="chip" id="kicker">Stories • Policy • People</span>
+      </div>
+      <div class="nav-r">
+        <button class="btn" id="langBtn" aria-label="Switch language">EN</button>
+        <button class="btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+        <a class="btn" href="#submit">Submit Story</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="container">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <h1 id="hero-title" data-i="heroTitle">यात्राएँ सिर्फ़ जगहें नहीं, विचारों की यात्राएँ भी हैं।</h1>
+        <p class="kicker" data-i="heroSub">देखिए कैसे नीतियाँ, लोग और यात्रा–अनुभव एक-दूसरे को आकार देते हैं।</p>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <a class="btn" href="#intersections" data-i="cta1">Intersections</a>
+          <a class="btn" href="#sim" data-i="cta2">Impact Simulator</a>
+          <a class="btn" href="#duel" data-i="cta3">Debate Duels</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Decorative SVG path that animates gently -->
+        <svg viewBox="0 0 800 320" width="100%" height="100%">
+          <defs>
+            <linearGradient id="line" x1="0" x2="1">
+              <stop stop-color="#7cf3c0"/>
+              <stop offset="1" stop-color="#9ab8ff"/>
+            </linearGradient>
+          </defs>
+          <path id="flow" d="M10 280 C 160 60, 300 300, 420 160 S 720 60, 790 200" fill="none" stroke="url(#line)" stroke-width="4" stroke-linecap="round" opacity=".9">
+            <animate attributeName="d" dur="12s" repeatCount="indefinite"
+              values="M10 280 C 160 60, 300 300, 420 160 S 720 60, 790 200;
+                      M10 260 C 160 120, 300 260, 420 140 S 720 120, 790 220;
+                      M10 280 C 160 60, 300 300, 420 160 S 720 60, 790 200"/>
+          </path>
+          <!-- moving dot -->
+          <circle r="6" fill="url(#line)">
+            <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#flow"/>
+            </animateMotion>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERSECTIONS: Places x Policy timeline -->
+  <section id="intersections" style="margin-top:22px" class="grid grid-2">
+    <article class="card">
+      <h3 data-i="intersectionsTitle">Intersections: जगहें x नीतियाँ</h3>
+      <p class="muted" style="margin-bottom:10px" data-i="intersectionsSub">मानचित्र-रेखा पर देखें—किस शहर पर कौन सा समाज-राजनीतिक विचार असर डालता है। किसी नोड पर क्लिक करें।</p>
+      <div class="pathbox" id="pathbox" aria-label="Places and policy nodes canvas">
+        <!-- SVG path is the spine; nodes are absolutely positioned divs -->
+        <svg viewBox="0 0 1000 562" preserveAspectRatio="none">
+          <path d="M50 480 C 300 60, 700 600, 950 120" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="6 10"/>
+        </svg>
+        <!-- Nodes injected by JS -->
+      </div>
+    </article>
+
+    <!-- FEATURED FLIP CARD -->
+    <div class="flip card" tabindex="0" aria-label="Featured story card. Hover or focus to flip.">
+      <div class="flip-inner">
+        <div class="flip-side" style="background:var(--card);">
+          <span class="tag">Feature</span>
+          <h3 style="margin-top:10px" data-i="flipFrontTitle">राजगीर रोपवे: तीर्थ, पर्यटन और संरक्षण</h3>
+          <p class="muted" data-i="flipFrontCopy">धार्मिक आस्था + स्थानीय रोज़गार + पर्यावरण की संतुलन-रेखा।</p>
+        </div>
+        <div class="flip-side flip-back">
+          <h3 data-i="flipBackTitle">परत दर परत</h3>
+          <ul class="muted" role="list" style="margin-top:6px;display:grid;gap:6px">
+            <li data-i="flipPoint1">नीति: टिकट मूल्य नियंत्रित → पहुँच बढ़ी</li>
+            <li data-i="flipPoint2">प्रभाव: सीज़नल भीड़ प्रबंधन बेहतर</li>
+            <li data-i="flipPoint3">चुनौती: अपशिष्ट/शोर, जैव-विविधता</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATOR -->
+  <section id="sim" class="card" style="margin-top:18px">
+    <h3 data-i="simTitle">Impact Simulator: नीति सूचकांक बनाम यात्रा अनुभव</h3>
+    <p class="muted" data-i="simSub">स्लाइडर बदलें और देखें—खर्च, भीड़, सुरक्षा और स्थानीय खुशहाली पर क्या असर पड़ता है (काल्पनिक मॉडल, डेमो उद्देश्य)।</p>
+    <div class="sim">
+      <label for="policyRange" class="pill">
+        <strong data-i="policyLabel">Policy Index</strong>
+        <input id="policyRange" class="range" type="range" min="0" max="100" value="45" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" />
+      </label>
+      <div class="stat">
+        <div class="box"><b data-i="cost">Travel Cost</b> <div id="costOut">₹ —</div></div>
+        <div class="box"><b data-i="crowd">Crowd Level</b> <div id="crowdOut">—</div></div>
+        <div class="box"><b data-i="safety">Safety Score</b> <div id="safetyOut">—</div></div>
+        <div class="box"><b data-i="localWell">Local Wellbeing</b> <div id="wellOut">—</div></div>
+      </div>
+      <small class="muted" data-i="simNote">नोट: यह केवल अवधारणात्मक विज़ुअलाइज़ेशन है; वास्तविक निर्णय हेतु अधिक डेटा चाहिए।</small>
+    </div>
+  </section>
+
+  <!-- DEBATE DUELS -->
+  <section id="duel" class="card" style="margin-top:18px">
+    <div style="display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap">
+      <h3 data-i="duelTitle">Debate Duels: दो दृष्टिकोण</h3>
+      <div>
+        <label class="pill">
+          <span data-i="topicLabel">विषय</span>
+          <select id="topicSel" class="btn" aria-label="Choose topic"></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="duel" style="margin-top:10px">
+      <div class="side">
+        <h4 id="proTitle">—</h4>
+        <ul id="proList" class="muted" role="list" style="display:grid;gap:6px;margin-top:6px"></ul>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4 id="conTitle">—</h4>
+        <ul id="conList" class="muted" role="list" style="display:grid;gap:6px;margin-top:6px"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMIT STORY -->
+  <section id="submit" class="card" style="margin-top:18px">
+    <h3 data-i="submitTitle">अपनी कहानी जोड़ें</h3>
+    <p class="muted" data-i="submitSub">आपकी यात्रा और उसमें नीतियों का असर—संक्षेप में लिखें। चुनी कहानियाँ फ्रंटपेज पर आएँगी।</p>
+    <form id="storyForm" class="grid" aria-label="Submit your story">
+      <input class="btn" name="name" placeholder="नाम | Name" required />
+      <input class="btn" name="place" placeholder="जगह | Place" required />
+      <textarea class="btn" name="story" rows="4" placeholder="कहानी | Story" required></textarea>
+      <button class="btn" type="submit" data-i="submitBtn">Save Locally</button>
+    </form>
+    <div id="storiesWrap" style="margin-top:12px;display:grid;gap:10px"></div>
+  </section>
+
+  <footer>
+    <p class="tiny">© <span id="yr"></span> यात्रा × समाज • <span class="muted">Built for <b>बातों की बात</b> by Chandan</span></p>
+  </footer>
+</main>
+
+<script>
+/* ========= I18N (Hindi default, quick EN toggle) ========= */
+const dict = {
+  hi:{
+    heroTitle:"यात्राएँ सिर्फ़ जगहें नहीं, विचारों की यात्राएँ भी हैं।",
+    heroSub:"देखिए कैसे नीतियाँ, लोग और यात्रा–अनुभव एक-दूसरे को आकार देते हैं।",
+    cta1:"Intersections",
+    cta2:"Impact Simulator",
+    cta3:"Debate Duels",
+    intersectionsTitle:"Intersections: जगहें x नीतियाँ",
+    intersectionsSub:"मानचित्र-रेखा पर देखें—किस शहर पर कौन सा समाज-राजनीतिक विचार असर डालता है। किसी नोड पर क्लिक करें।",
+    flipFrontTitle:"राजगीर रोपवे: तीर्थ, पर्यटन और संरक्षण",
+    flipFrontCopy:"धार्मिक आस्था + स्थानीय रोज़गार + पर्यावरण की संतुलन-रेखा।",
+    flipBackTitle:"परत दर परत",
+    flipPoint1:"नीति: टिकट मूल्य नियंत्रित → पहुँच बढ़ी",
+    flipPoint2:"प्रभाव: सीज़नल भीड़ प्रबंधन बेहतर",
+    flipPoint3:"चुनौती: अपशिष्ट/शोर, जैव-विविधता",
+    simTitle:"Impact Simulator: नीति सूचकांक बनाम यात्रा अनुभव",
+    simSub:"स्लाइडर बदलें और देखें—खर्च, भीड़, सुरक्षा और स्थानीय खुशहाली पर क्या असर पड़ता है (काल्पनिक मॉडल, डेमो उद्देश्य)।",
+    policyLabel:"Policy Index",
+    cost:"Travel Cost",
+    crowd:"Crowd Level",
+    safety:"Safety Score",
+    localWell:"Local Wellbeing",
+    simNote:"नोट: यह केवल अवधारणात्मक विज़ुअलाइज़ेशन है; वास्तविक निर्णय हेतु अधिक डेटा चाहिए।",
+    duelTitle:"Debate Duels: दो दृष्टिकोण",
+    topicLabel:"विषय",
+    submitTitle:"अपनी कहानी जोड़ें",
+    submitSub:"आपकी यात्रा और उसमें नीतियों का असर—संक्षेप में लिखें। चुनी कहानियाँ फ्रंटपेज पर आएँगी।",
+    submitBtn:"लोकल में सेव करें"
+  },
+  en:{
+    heroTitle:"Travel isn’t just places—it’s ideas in motion.",
+    heroSub:"See how policy, people, and journeys shape each other.",
+    cta1:"Intersections",
+    cta2:"Impact Simulator",
+    cta3:"Debate Duels",
+    intersectionsTitle:"Intersections: Places × Policies",
+    intersectionsSub:"Follow the map-line—see which ideas affect which cities. Click any node.",
+    flipFrontTitle:"Rajgir Ropeway: Pilgrimage, Tourism & Conservation",
+    flipFrontCopy:"Faith + local livelihoods + biodiversity balance.",
+    flipBackTitle:"Layers",
+    flipPoint1:"Policy: controlled pricing → wider access",
+    flipPoint2:"Effect: seasonal crowd management improved",
+    flipPoint3:"Challenge: waste/noise vs. biodiversity",
+    simTitle:"Impact Simulator: Policy Index vs Travel Experience",
+    simSub:"Slide to preview hypothetical effects on cost, crowding, safety, and local wellbeing (demo model).",
+    policyLabel:"Policy Index",
+    cost:"Travel Cost",
+    crowd:"Crowd Level",
+    safety:"Safety Score",
+    localWell:"Local Wellbeing",
+    simNote:"Note: conceptual visualization only; real decisions need more data.",
+    duelTitle:"Debate Duels: Two Perspectives",
+    topicLabel:"Topic",
+    submitTitle:"Contribute Your Story",
+    submitSub:"Tell us how a policy shaped your travel. Curated entries appear on the homepage.",
+    submitBtn:"Save Locally"
+  }
+};
+let lang = localStorage.getItem('ys_lang') || 'hi';
+function applyLang(){
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const key=el.getAttribute('data-i');
+    el.textContent = dict[lang][key] || el.textContent;
+  });
+  document.getElementById('langBtn').textContent = lang==='hi'?'EN':'HI';
+}
+document.getElementById('langBtn').addEventListener('click',()=>{
+  lang = (lang==='hi')?'en':'hi'; localStorage.setItem('ys_lang',lang); applyLang();
+});
+applyLang();
+
+/* ========= Theme ========= */
+const body = document.body;
+if(localStorage.getItem('ys_theme')==='light'){ body.classList.add('light'); }
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  body.classList.toggle('light');
+  localStorage.setItem('ys_theme', body.classList.contains('light')?'light':'dark');
+});
+
+/* ========= Intersections nodes ========= */
+const nodes = [
+  {x:10, y:82, city:'Leh', idea:'Sustainable Tourism', note:'Homestay policy', tone:'eco'},
+  {x:30, y:55, city:'Amritsar', idea:'Heritage & Faith', note:'Pilgrim mgmt', tone:'heritage'},
+  {x:44, y:72, city:'Delhi', idea:'Urban Transport', note:'Metro access', tone:'urban'},
+  {x:58, y:38, city:'Varanasi', idea:'Riverfront', note:'Ghats renewal', tone:'heritage'},
+  {x:70, y:60, city:'Bodh Gaya', idea:'Spiritual Tourism', note:'Carrying capacity', tone:'faith'},
+  {x:82, y:26, city:'Shillong', idea:'Community', note:'Eco fees', tone:'eco'},
+  {x:90, y:70, city:'Puri', idea:'Coastal', note:'Beach codes', tone:'coast'}
+];
+// render
+const box = document.getElementById('pathbox');
+nodes.forEach((n,i)=>{
+  const d=document.createElement('button');
+  d.className='node';
+  d.style.left=n.x+'%'; d.style.top=n.y+'%';
+  d.innerHTML=`<b>${n.city}</b><small>${n.idea}</small>`;
+  d.setAttribute('aria-label', `${n.city}: ${n.idea}. ${n.note}`);
+  d.addEventListener('click', ()=> alert(`${n.city}\n• ${n.idea}\n${n.note}`));
+  box.appendChild(d);
+});
+
+/* ========= Simulator (toy model) ========= */
+const range = document.getElementById('policyRange');
+const out = {
+  cost: document.getElementById('costOut'),
+  crowd: document.getElementById('crowdOut'),
+  safety: document.getElementById('safetyOut'),
+  well: document.getElementById('wellOut')
+};
+function fmtCrowd(v){
+  return v<35?'Low': v<65?'Medium':'High';
+}
+function updateSim(){
+  const p = +range.value; // 0..100
+  // Hypothetical mapping (just to visualize):
+  const cost = Math.round(6000 + (100-p)*35); // ₹
+  const crowd = Math.round(20 + p*0.7);
+  const safety = Math.round(40 + p*0.55);
+  const well = Math.round(30 + p*0.65);
+  out.cost.innerHTML = `₹ ${cost.toLocaleString()} <span class="${p>50?'delta-down':'delta-up'}">${p>50?'▼':'▲'}</span>`;
+  out.crowd.textContent = fmtCrowd(crowd);
+  out.safety.textContent = safety + '/100';
+  out.well.textContent = well + '/100';
+  range.setAttribute('aria-valuenow', String(p));
+}
+range.addEventListener('input', updateSim); updateSim();
+
+/* ========= Debate Duels ========= */
+const topics = [
+  {
+    id:'homestay', title:'Homestay Subsidy',
+    proTitle:'Support (स्थानीय हित)',
+    conTitle:'Concerns (जोख़िम)',
+    pro:[
+      'आय का विकेंद्रीकरण, ग्रामीण लाभ',
+      'संस्कृति-आधारित अनुभव, लम्बा स्टे',
+      'खाली घरों का उपयोग, महिला-उद्यमिता'
+    ],
+    con:[
+      'मानक/सुरक्षा सुनिश्चित करना कठिन',
+      'कराधान अनुपालन जागरूकता कम',
+      'लोकल रेंट बढ़ने की आशंका'
+    ]
+  },
+  {
+    id:'entryfee', title:'Eco-Entry Fee',
+    proTitle:'Protect & Maintain',
+    conTitle:'Access & Equity',
+    pro:[
+      'विज़िटर-मैनेजमेंट व संरक्षण फंड',
+      'कचरा/शोर में कमी, बेहतर अनुभव',
+      'कैरीइंग-कैपेसिटी लागू करना सरल'
+    ],
+    con:[
+      'आर्थिक बाधा, निम्न-आय पर असर',
+      'ग़ैर-औपचारिक श्रमिकों की आय घट सकती',
+      'पारदर्शिता पर भरोसा आवश्यक'
+    ]
+  },
+  {
+    id:'nightlife', title:'Nightlife Zones',
+    proTitle:'Vibrancy & Jobs',
+    conTitle:'Noise & Safety',
+    pro:[
+      'पर्यटन खर्च बढ़ता, क्रिएटिव इकोनोमी',
+      'शहरी स्प्रॉल में विविध विकल्प',
+      'नियमित ज़ोन्स से निगरानी आसान'
+    ],
+    con:[
+      'आवासीय इलाक़ों पर शोर-प्रभाव',
+      'रात्रि परिवहन/सुरक्षा लागत',
+      'असमान पहुँच—केवल केंद्र में लाभ'
+    ]
+  }
+];
+const topicSel = document.getElementById('topicSel');
+topics.forEach(t=>{
+  const o=document.createElement('option'); o.value=t.id; o.textContent=t.title; topicSel.appendChild(o);
+});
+function renderDuel(id){
+  const t = topics.find(x=>x.id===id) || topics[0];
+  document.getElementById('proTitle').textContent=t.proTitle;
+  document.getElementById('conTitle').textContent=t.conTitle;
+  const proL = document.getElementById('proList'); const conL = document.getElementById('conList');
+  proL.innerHTML = ''; conL.innerHTML='';
+  t.pro.forEach(p=>{ const li=document.createElement('li'); li.textContent='• '+p; proL.appendChild(li); });
+  t.con.forEach(p=>{ const li=document.createElement('li'); li.textContent='• '+p; conL.appendChild(li); });
+}
+topicSel.addEventListener('change', e=>renderDuel(e.target.value));
+renderDuel(topics[0].id);
+
+/* ========= Local Stories (saved in browser only) ========= */
+const form = document.getElementById('storyForm');
+const wrap = document.getElementById('storiesWrap');
+function loadStories(){
+  const arr = JSON.parse(localStorage.getItem('ys_stories')||'[]');
+  wrap.innerHTML='';
+  arr.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='card';
+    d.innerHTML=`<b>${s.place} • ${s.name}</b><p class="muted" style="margin-top:6px">${s.story}</p>
+    <div style="margin-top:6px;display:flex;gap:8px">
+      <button class="btn" data-i="delete" aria-label="Delete story" onclick="deleteStory(${i})">Delete</button>
+    </div>`;
+    wrap.appendChild(d);
+  });
+}
+function deleteStory(i){
+  const arr = JSON.parse(localStorage.getItem('ys_stories')||'[]');
+  arr.splice(i,1); localStorage.setItem('ys_stories',JSON.stringify(arr)); loadStories();
+}
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  const arr = JSON.parse(localStorage.getItem('ys_stories')||'[]');
+  arr.unshift({...data, ts: Date.now()});
+  localStorage.setItem('ys_stories', JSON.stringify(arr));
+  form.reset(); loadStories();
+});
+loadStories();
+
+/* ========= Misc ========= */
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
